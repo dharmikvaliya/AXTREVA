@@ -1,0 +1,14 @@
+{
+  "name": "axtreva-day-02-viral-automation-reel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AXTREVA TECHNOLOGIES Day 02 Viral Business Automation Reel (1080x1920, 24s, 30fps, H.264 + Voiceover + Original SFX + Burned-in Captions).",
+  "scripts": {
+    "export": "node export-video.mjs"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "playwright": "^1.52.0"
+  }
+}

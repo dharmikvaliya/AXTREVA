@@ -1,0 +1,32 @@
+AXTREVA TECHNOLOGIES — DAY 01 BRAND LAUNCH REEL
+AUDIO & SOUND DESIGN TIMING GUIDE (20.00s @ 30 FPS)
+================================================================
+
+Note: The exported MP4 is intentionally silent so you can pair it with
+Instagram business-eligible trending audio or original voiceover inside
+Instagram Reels / YouTube Shorts, or layer these exact SFX cues in your editor.
+
+TIMELINE CUES
+-------------
+00:00.00  [HIT]      Soft, clean sub-bass + crisp transient click on "YOUR NEXT BIG IDEA"
+00:01.20  [WHOOSH]   Light airy upward sweep as camera zooms into "SHOULDN'T STAY AN IDEA."
+00:01.40  [SHIMMER]  Subtle high-frequency crystalline shimmer on the blue light streak
+
+00:03.00  [TEXTURE]  Minimal ambient electronic pulse enters (118–124 BPM feel)
+00:03.30  [PARTICLE] Soft digital granular sparkle as particles assemble into the A monogram
+00:04.20  [SWELL]    Warm synth pad swell supporting "INTO DIGITAL PRODUCTS."
+
+00:06.00  [CLICK 01] Crisp tactile UI pop — "01 — SaaS DEVELOPMENT"
+00:07.00  [CLICK 02] Crisp tactile UI pop — "02 — ARTIFICIAL INTELLIGENCE"
+00:08.00  [CLICK 03] Crisp tactile UI pop — "03 — AI AUTOMATION"
+00:09.00  [CLICK 04] Crisp tactile UI pop — "04 — SOFTWARE ENGINEERING"
+00:10.00  [CLICK 05] Crisp tactile UI pop — "05 — DATA & CYBERSECURITY"
+
+00:11.00  [WHOOSH]   Smooth wide pullback whoosh as ecosystem modules converge
+00:12.00  [IMPACT]   Deep, clean bass impact + harmonic chime on "AXTREVA TECHNOLOGIES" reveal
+00:12.40  [SWEEP]    Soft cyan-blue light sweep sound across the logo lockup
+
+00:15.00  [TRANS]    Clean minimal breath / silence gap (150ms) into white CTA frame
+00:15.20  [HIT]      Crisp percussive accent on "LET'S BUILD WHAT'S NEXT."
+00:16.40  [CHIME]    Subtle resolving two-note brand chime on "@axtreva.tech" & DM CTA
+00:19.50  [FADE]     Gentle tail decay to 00:20.00

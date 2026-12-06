@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AXTREVA DAY 02 — Viral Business Automation Reel</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
+
+    :root {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F5F8FC;
+      --navy: #0B1020;
+      --blue: #3B82F6;
+      --cyan: #36D6E8;
+      --muted: #526176;
+      --border: #DCE6F5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #E9EFF8;
+      color: var(--navy);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+
+    body.export-mode { background: #FFFFFF; }
+
+    .preview-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 14px;
+    }
+
+    body.export-mode .preview-shell { padding: 0; gap: 0; display: block; }
+
+    .viewport-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      box-shadow: 0 28px 80px rgba(11, 16, 32, 0.18);
+      background: #FFFFFF;
+    }
+
+    body.export-mode .viewport-wrapper {
+      width: 1080px !important;
+      height: 1920px !important;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    #stage {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      overflow: hidden;
+      transform-origin: top left;
+      background: #FFFFFF;
+      user-select: none;
+    }
+
+    .arch-grid {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+    }
+
+    .soft-wash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(59, 130, 246, 0.065) 0%, rgba(54, 214, 232, 0.03) 40%, rgba(255, 255, 255, 0) 74%);
+      pointer-events: none;
+    }
+
+    #fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .scene-layer {
+      position: absolute;
+      inset: 0;
+      padding: 210px 68px 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* SCENE 1: HOOK */
+    .hook-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 32px;
+    }
+
+    .hook-visual {
+      position: relative;
+      width: 780px;
+      height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .notif-badge {
+      position: absolute;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(11, 16, 32, 0.09);
+      padding: 14px 22px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .notif-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #EF4444;
+    }
+
+    .hook-h1 {
+      font-family: "Space Grotesk", "Inter", sans-serif;
+      font-size: 80px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.03;
+      color: var(--navy);
+      text-transform: uppercase;
+    }
+
+    .hook-h1 em { font-style: normal; color: var(--blue); }
+
+    /* SCENE 2: PROBLEM CARDS */
+    .prob-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+      perspective: 1200px;
+    }
+
+    .prob-eyebrow {
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #DC2626;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .prob-list {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .prob-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 16px 36px rgba(11, 16, 32, 0.07);
+      padding: 24px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .prob-tag {
+      font-size: 18px;
+      font-weight: 600;
+      color: #DC2626;
+      background: #FEF2F2;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+
+    /* SCENE 3: AUTOMATED DASHBOARD */
+    .sol-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .sol-eyebrow {
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: #EAF2FF;
+      border: 1px solid #CFE0FA;
+      color: var(--blue);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .sol-dash {
+      width: 100%;
+      max-width: 900px;
+      border-radius: 30px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 30px 72px rgba(59, 130, 246, 0.13);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sol-dash-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sol-node {
+      border-radius: 18px;
+      background: var(--bg-secondary);
+      border: 1.5px solid var(--border);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .sol-node.active {
+      background: #EAF2FF;
+      border-color: #93C5FD;
+    }
+
+    .sol-status {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--blue);
+      background: #FFFFFF;
+      border: 1px solid #CFE0FA;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* SCENE 4: BRAND POSITIONING */
+    .brand-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 36px;
+    }
+
+    .brand-card {
+      position: relative;
+      padding: 52px 64px;
+      border-radius: 38px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 36px 88px rgba(59, 130, 246, 0.14);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .light-sweep {
+      position: absolute;
+      top: -40%;
+      bottom: -40%;
+      width: 240px;
+      background: linear-gradient(90deg, transparent, rgba(54, 214, 232, 0.25), rgba(59, 130, 246, 0.22), transparent);
+      transform: skewX(-22deg);
+      pointer-events: none;
+    }
+
+    .brand-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 86px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      color: var(--muted);
+    }
+
+    .pillar-stack {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .pillar-word {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.08em;
+    }
+
+    /* SCENE 5: CTA */
+    .cta-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 34px;
+    }
+
+    .cta-h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 82px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      color: var(--navy);
+      text-transform: uppercase;
+    }
+
+    .cta-h1 em { font-style: normal; color: var(--blue); }
+
+    .cta-box {
+      width: 100%;
+      max-width: 820px;
+      border-radius: 34px;
+      background: var(--bg-secondary);
+      border: 1.5px solid var(--border);
+      padding: 46px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .cta-dm {
+      padding: 22px 44px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      box-shadow: 0 18px 40px rgba(11, 16, 32, 0.18);
+    }
+
+    .cta-handle {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    /* BURNED-IN ANIMATED SUBTITLES (Reels/Shorts Safe Zone) */
+    .caption-stage {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      bottom: 295px;
+      display: flex;
+      justify-content: center;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .caption-pill {
+      background: rgba(11, 16, 32, 0.92);
+      color: #FFFFFF;
+      padding: 18px 32px;
+      border-radius: 22px;
+      font-family: "Space Grotesk", "Inter", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.28;
+      text-align: center;
+      max-width: 900px;
+      box-shadow: 0 18px 42px rgba(11, 16, 32, 0.22);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .caption-pill .hl {
+      color: var(--cyan);
+    }
+
+    /* Preview Controls */
+    .controls-bar {
+      width: min(720px, 95vw);
+      background: #FFFFFF;
+      border: 1px solid #DCE6F5;
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 28px rgba(11, 16, 32, 0.08);
+    }
+
+    body.export-mode .controls-bar { display: none !important; }
+    .ctrl-btn {
+      border: 1px solid #DCE6F5;
+      background: #F5F8FC;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .ctrl-btn.primary { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+    .ctrl-scrubber { flex: 1; min-width: 140px; accent-color: var(--blue); cursor: pointer; }
+    .ctrl-meta { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="preview-shell">
+    <div class="viewport-wrapper" id="viewport-wrapper">
+      <div id="stage">
+        <div class="arch-grid" id="arch-grid"></div>
+        <div class="soft-wash"></div>
+        <canvas id="fx-canvas" width="1080" height="1920"></canvas>
+
+        <!-- SCENE 1: 0 - 3s -->
+        <div class="scene-layer" id="scene-01">
+          <div class="hook-wrap" id="s1-wrap">
+            <div class="hook-visual">
+              <!-- Clean Vector Operator + Laptop Illustration -->
+              <svg width="260" height="240" viewBox="0 0 260 240" fill="none" aria-hidden="true">
+                <circle cx="130" cy="110" r="96" fill="#F5F8FC" stroke="#DCE6F5" stroke-width="2" />
+                <circle cx="130" cy="76" r="24" fill="#0B1020" />
+                <path d="M84 146C84 120 104 106 130 106C156 106 176 120 176 146" fill="#3B82F6" />
+                <rect x="64" y="136" width="132" height="76" rx="12" fill="#FFFFFF" stroke="#0B1020" stroke-width="4" />
+                <rect x="108" y="168" width="44" height="8" rx="4" fill="#36D6E8" />
+              </svg>
+
+              <div class="notif-badge" id="nb-1" style="left:10px; top:20px;"><span class="notif-dot"></span>14 Unread Emails</div>
+              <div class="notif-badge" id="nb-2" style="right:10px; top:36px;"><span class="notif-dot"></span>Sheet_v9_Final.xlsx</div>
+              <div class="notif-badge" id="nb-3" style="left:0px; bottom:30px;"><span class="notif-dot"></span>Follow-up Overdue</div>
+              <div class="notif-badge" id="nb-4" style="right:0px; bottom:24px;"><span class="notif-dot"></span>Manual Copy-Paste</div>
+            </div>
+            <div class="hook-h1">STILL DOING EVERYTHING <em>MANUALLY?</em></div>
+          </div>
+        </div>
+
+        <!-- SCENE 2: 3 - 7s -->
+        <div class="scene-layer" id="scene-02" style="opacity:0;">
+          <div class="prob-wrap">
+            <div class="prob-eyebrow">THE HIDDEN BOTTLENECK</div>
+            <div class="prob-list">
+              <div class="prob-card" id="pc-0"><span>Copying customer data</span><span class="prob-tag">Manual</span></div>
+              <div class="prob-card" id="pc-1"><span>Sending repetitive emails</span><span class="prob-tag">Slow</span></div>
+              <div class="prob-card" id="pc-2"><span>Managing leads</span><span class="prob-tag">Scattered</span></div>
+              <div class="prob-card" id="pc-3"><span>Updating spreadsheets</span><span class="prob-tag">Error-prone</span></div>
+              <div class="prob-card" id="pc-4"><span>Following up with customers</span><span class="prob-tag">Delayed</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCENE 3: 7 - 14s -->
+        <div class="scene-layer" id="scene-03" style="opacity:0;">
+          <div class="sol-wrap">
+            <div class="sol-eyebrow">THE AUTOMATED WORKFLOW</div>
+            <div class="sol-dash" id="s3-dash">
+              <div class="sol-dash-head">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M32 6 58 58H44L32 30 20 58H6z" fill="#3B82F6" />
+                    <rect x="26" y="42" width="12" height="6" rx="3" fill="#36D6E8" />
+                  </svg>
+                  <span style="font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:700;">AXTREVA Automation Core</span>
+                </div>
+                <span style="font-size:16px; font-weight:700; color:#10B981;">● LIVE PIPELINE</span>
+              </div>
+              <div class="sol-node" id="sn-0"><span>Automated lead capture</span><span class="sol-status">Synced</span></div>
+              <div class="sol-node" id="sn-1"><span>Smart email workflows</span><span class="sol-status">Triggered</span></div>
+              <div class="sol-node active" id="sn-2"><span>AI-powered assistance</span><span class="sol-status">Active Agent</span></div>
+              <div class="sol-node" id="sn-3"><span>Customer follow-up automation</span><span class="sol-status">Scheduled</span></div>
+              <div class="sol-node" id="sn-4"><span>Connected business systems</span><span class="sol-status">API Mesh</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCENE 4: 14 - 19s -->
+        <div class="scene-layer" id="scene-04" style="opacity:0;">
+          <div class="brand-wrap" id="s4-wrap">
+            <div class="brand-card">
+              <div class="light-sweep" id="s4-sweep"></div>
+              <svg width="144" height="144" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 6 58 58H44L32 30 20 58H6z" fill="#3B82F6" />
+                <rect x="26" y="42" width="12" height="6" rx="3" fill="#36D6E8" />
+              </svg>
+              <div>
+                <div class="brand-title">AXTREVA</div>
+                <div class="brand-sub">TECHNOLOGIES</div>
+              </div>
+            </div>
+            <div class="pillar-stack">
+              <span class="pillar-word" id="pw-0">BUILD.</span>
+              <span class="pillar-word" id="pw-1">AUTOMATE.</span>
+              <span class="pillar-word" id="pw-2">SECURE.</span>
+              <span class="pillar-word" id="pw-3">EVOLVE.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCENE 5: 19 - 24s -->
+        <div class="scene-layer" id="scene-05" style="opacity:0; background:#FFFFFF;">
+          <div class="cta-wrap">
+            <div class="cta-h1" id="s5-h1">LET&apos;S <em>AUTOMATE</em><br>YOUR BUSINESS.</div>
+            <div class="cta-box" id="s5-box">
+              <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 6 58 58H44L32 30 20 58H6z" fill="#3B82F6" />
+                <rect x="26" y="42" width="12" height="6" rx="3" fill="#36D6E8" />
+              </svg>
+              <div class="cta-dm">DM &ldquo;AUTOMATE&rdquo;</div>
+              <div class="cta-handle">@axtreva.tech</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BURNED-IN ANIMATED CAPTIONS -->
+        <div class="caption-stage" id="caption-stage">
+          <div class="caption-pill" id="caption-pill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-bar" id="controls-bar">
+      <button class="ctrl-btn primary" id="btn-play">Play</button>
+      <button class="ctrl-btn" id="btn-pause">Pause</button>
+      <button class="ctrl-btn" id="btn-restart">Restart</button>
+      <input type="range" class="ctrl-scrubber" id="scrubber" min="0" max="24" step="0.0333" value="0" aria-label="Timeline scrubber" />
+      <span class="ctrl-meta" id="scene-label">SCENE 01</span>
+      <span class="ctrl-meta" id="time-label">00.00s / 24.00s</span>
+      <button class="ctrl-btn" id="btn-fullscreen">Fullscreen</button>
+    </div>
+  </div>
+
+  <script>
+    const DURATION = 24.0;
+    const isExport = new URLSearchParams(window.location.search).get("export") === "1";
+    if (isExport) document.body.classList.add("export-mode");
+
+    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const invLerp = (a, b, v) => clamp((v - a) / (b - a), 0, 1);
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+    const easeOutBack = (t) => {
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    };
+
+    const CAPTIONS = [
+      { start: 0.10, end: 3.05, html: 'Still wasting hours on tasks that <span class="hl">software could handle?</span>' },
+      { start: 3.10, end: 7.05, html: 'Manual work slows your team down and makes <span class="hl">scaling harder.</span>' },
+      { start: 7.15, end: 13.80, html: 'What if your business could <span class="hl">automate repetitive workflows?</span>' },
+      { start: 14.10, end: 18.90, html: 'At <span class="hl">AXTREVA</span>, we build intelligent digital solutions.' },
+      { start: 19.15, end: 23.80, html: 'Ready to work smarter? DM us <span class="hl">AUTOMATE.</span>' }
+    ];
+
+    const canvas = document.getElementById("fx-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function drawFx(t) {
+      ctx.clearRect(0, 0, 1080, 1920);
+      // Animated data stream particles in Scene 3
+      if (t >= 7.0 && t <= 14.1) {
+        const alpha = easeOutCubic(invLerp(7.0, 7.5, t)) * (1 - easeOutCubic(invLerp(13.6, 14.1, t)));
+        ctx.save();
+        ctx.globalAlpha = alpha * 0.65;
+        ctx.strokeStyle = "#36D6E8";
+        ctx.lineWidth = 3;
+        for (let i = 0; i < 4; i++) {
+          const y = 650 + i * 115;
+          const x = lerp(180, 900, ((t * 0.7 + i * 0.25) % 1));
+          ctx.fillStyle = i % 2 === 0 ? "#3B82F6" : "#36D6E8";
+          ctx.beginPath();
+          ctx.arc(x, y, 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    const s1 = document.getElementById("scene-01");
+    const s2 = document.getElementById("scene-02");
+    const s3 = document.getElementById("scene-03");
+    const s4 = document.getElementById("scene-04");
+    const s5 = document.getElementById("scene-05");
+    const archGrid = document.getElementById("arch-grid");
+    const capPill = document.getElementById("caption-pill");
+
+    window.renderAt = function renderAt(timeInSeconds) {
+      const t = clamp(Number(timeInSeconds) || 0, 0, DURATION);
+      archGrid.style.transform = `translate3d(${Math.sin(t * 0.4) * 16}px, ${-t * 10}px, 0)`;
+      drawFx(t);
+
+      // SCENE 1 (0 - 3s)
+      const s1Out = 1 - easeOutCubic(invLerp(2.7, 3.05, t));
+      s1.style.opacity = t <= 3.1 ? s1Out : 0;
+      if (t <= 3.1) {
+        const zoom = lerp(0.92, 1.08, easeOutCubic(invLerp(0, 3.0, t)));
+        document.getElementById("s1-wrap").style.transform = `scale(${zoom})`;
+        ["nb-1", "nb-2", "nb-3", "nb-4"].forEach((id, idx) => {
+          const p = easeOutBack(invLerp(0.15 + idx * 0.14, 0.7 + idx * 0.14, t));
+          const el = document.getElementById(id);
+          el.style.opacity = clamp(invLerp(0.1 + idx * 0.14, 0.4 + idx * 0.14, t));
+          el.style.transform = `translateY(${Math.sin(t * 3 + idx) * 8}px) scale(${lerp(0.8, 1, p)})`;
+        });
+      }
+
+      // SCENE 2 (3 - 7s)
+      const s2In = easeOutCubic(invLerp(2.95, 3.3, t));
+      const s2Out = 1 - easeOutCubic(invLerp(6.65, 7.05, t));
+      s2.style.opacity = t >= 2.9 && t <= 7.1 ? s2In * s2Out : 0;
+      if (t >= 2.9 && t <= 7.1) {
+        for (let i = 0; i < 5; i++) {
+          const p = easeOutBack(invLerp(3.15 + i * 0.55, 3.75 + i * 0.55, t));
+          const card = document.getElementById(`pc-${i}`);
+          card.style.opacity = clamp(invLerp(3.15 + i * 0.55, 3.45 + i * 0.55, t));
+          card.style.transform = `translateY(${lerp(36, 0, p)}px) rotate(${(i % 2 === 0 ? -1 : 1) * (1 - p) * 3}deg) scale(${lerp(0.93, 1, p)})`;
+        }
+      }
+
+      // SCENE 3 (7 - 14s)
+      const s3In = easeOutCubic(invLerp(6.95, 7.35, t));
+      const s3Out = 1 - easeOutCubic(invLerp(13.6, 14.05, t));
+      s3.style.opacity = t >= 6.9 && t <= 14.1 ? s3In * s3Out : 0;
+      if (t >= 6.9 && t <= 14.1) {
+        const dP = easeOutBack(invLerp(7.0, 7.7, t));
+        document.getElementById("s3-dash").style.transform = `scale(${lerp(0.92, 1, dP)})`;
+        for (let i = 0; i < 5; i++) {
+          const nP = easeOutCubic(invLerp(7.4 + i * 0.8, 8.1 + i * 0.8, t));
+          const node = document.getElementById(`sn-${i}`);
+          node.style.opacity = nP;
+          node.style.transform = `translateX(${lerp(-24, 0, nP)}px)`;
+        }
+      }
+
+      // SCENE 4 (14 - 19s)
+      const s4In = easeOutCubic(invLerp(13.95, 14.4, t));
+      const s4Out = 1 - easeOutCubic(invLerp(18.6, 19.05, t));
+      s4.style.opacity = t >= 13.9 && t <= 19.1 ? s4In * s4Out : 0;
+      if (t >= 13.9 && t <= 19.1) {
+        const pull = lerp(1.14, 1.0, easeOutCubic(invLerp(14.0, 15.3, t)));
+        document.getElementById("s4-wrap").style.transform = `scale(${pull})`;
+        document.getElementById("s4-sweep").style.left = `${lerp(-35, 130, invLerp(14.6, 16.4, t))}%`;
+        for (let i = 0; i < 4; i++) {
+          const wP = easeOutCubic(invLerp(15.2 + i * 0.45, 15.8 + i * 0.45, t));
+          const el = document.getElementById(`pw-${i}`);
+          el.style.opacity = wP;
+          el.style.transform = `translateY(${lerp(18, 0, wP)}px)`;
+        }
+      }
+
+      // SCENE 5 (19 - 24s)
+      const s5In = easeOutCubic(invLerp(18.95, 19.35, t));
+      s5.style.opacity = t >= 18.95 ? s5In : 0;
+      if (t >= 18.95) {
+        const hP = easeOutCubic(invLerp(19.05, 19.65, t));
+        const bP = easeOutBack(invLerp(19.6, 20.4, t));
+        document.getElementById("s5-h1").style.opacity = hP;
+        document.getElementById("s5-h1").style.transform = `translateY(${lerp(28, 0, hP)}px)`;
+        document.getElementById("s5-box").style.opacity = clamp(invLerp(19.6, 20.1, t));
+        document.getElementById("s5-box").style.transform = `scale(${lerp(0.92, 1, bP)})`;
+      }
+
+      // Burned-in animated subtitles
+      const activeCap = CAPTIONS.find((c) => t >= c.start && t <= c.end);
+      if (activeCap) {
+        const cIn = easeOutBack(invLerp(activeCap.start, activeCap.start + 0.22, t));
+        const cOut = 1 - easeOutCubic(invLerp(activeCap.end - 0.18, activeCap.end, t));
+        capPill.innerHTML = activeCap.html;
+        capPill.style.opacity = clamp(invLerp(activeCap.start, activeCap.start + 0.14, t)) * cOut;
+        capPill.style.transform = `translateY(${lerp(18, 0, cIn)}px) scale(${lerp(0.95, 1, cIn)})`;
+      } else {
+        capPill.style.opacity = 0;
+      }
+
+      if (!isExport) {
+        document.getElementById("scrubber").value = t;
+        document.getElementById("time-label").textContent = `${t.toFixed(2).padStart(5, "0")}s / 24.00s`;
+        const lbl =
+          t < 3 ? "SCENE 01 — HOOK"
+          : t < 7 ? "SCENE 02 — PROBLEM"
+          : t < 14 ? "SCENE 03 — SOLUTION"
+          : t < 19 ? "SCENE 04 — BRAND"
+          : "SCENE 05 — CTA";
+        document.getElementById("scene-label").textContent = lbl;
+      }
+    };
+
+    function fitPreview() {
+      if (isExport) return;
+      const wrapper = document.getElementById("viewport-wrapper");
+      const stage = document.getElementById("stage");
+      const scale = Math.min((window.innerWidth - 32) / 1080, (window.innerHeight - 110) / 1920, 0.55);
+      wrapper.style.width = `${1080 * scale}px`;
+      wrapper.style.height = `${1920 * scale}px`;
+      stage.style.transform = `scale(${scale})`;
+    }
+
+    if (!isExport) {
+      window.addEventListener("resize", fitPreview);
+      fitPreview();
+      let currentTime = 0, playing = true, lastTs = null;
+      function tick(ts) {
+        if (playing) {
+          if (lastTs !== null) {
+            currentTime += (ts - lastTs) / 1000;
+            if (currentTime >= DURATION) currentTime = 0;
+          }
+          lastTs = ts;
+          window.renderAt(currentTime);
+        } else {
+          lastTs = null;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      document.getElementById("btn-play").onclick = () => { playing = true; };
+      document.getElementById("btn-pause").onclick = () => { playing = false; };
+      document.getElementById("btn-restart").onclick = () => { currentTime = 0; playing = true; window.renderAt(0); };
+      document.getElementById("scrubber").oninput = (e) => { playing = false; currentTime = parseFloat(e.target.value); window.renderAt(currentTime); };
+      document.getElementById("btn-fullscreen").onclick = () => {
+        const el = document.getElementById("viewport-wrapper");
+        if (el.requestFullscreen) el.requestFullscreen();
+      };
+    } else {
+      window.renderAt(0);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+1
+00:00:00,100 --> 00:00:03,100
+Imagine having a digital teammate that works even when you don't.
+
+2
+00:00:03,200 --> 00:00:08,100
+AI agents don't just answer questions. They can work toward goals, use tools and perform tasks with the right permissions.
+
+3
+00:00:08,200 --> 00:00:15,000
+From qualifying leads and processing documents to supporting customers and automating workflows, AI agents can help businesses work smarter.
+
+4
+00:00:15,200 --> 00:00:20,000
+At AXTREVA, we're building intelligent solutions for the next generation of businesses.
+
+5
+00:00:20,150 --> 00:00:24,800
+Want to explore what AI agents could do for your business? DM us AGENT.

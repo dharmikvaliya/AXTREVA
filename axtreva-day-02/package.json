@@ -1,0 +1,14 @@
+{
+  "name": "axtreva-day-02-capabilities-reel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic 1080x1920 HTML5 motion graphics reel for AXTREVA TECHNOLOGIES Day 02 (Services & Capabilities) with voiceover and MP4 export.",
+  "scripts": {
+    "export": "node export-video.mjs"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "playwright": "^1.52.0"
+  }
+}

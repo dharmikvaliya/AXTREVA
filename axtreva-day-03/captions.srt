@@ -1,0 +1,19 @@
+1
+00:00:00,100 --> 00:00:03,100
+Got a business idea? What if you could turn it into your own software product?
+
+2
+00:00:03,200 --> 00:00:07,200
+Instead of relying on disconnected tools, imagine building one platform designed around your business.
+
+3
+00:00:07,300 --> 00:00:15,000
+From dashboards and user management to automation, analytics and integrations, the right product can transform how your business operates.
+
+4
+00:00:15,200 --> 00:00:20,000
+AXTREVA turns ambitious ideas into intelligent digital products.
+
+5
+00:00:20,150 --> 00:00:24,800
+Have a product idea? Let's build it.
