@@ -19,6 +19,7 @@ interface BuildMetadataOptions {
   publishedTime?: string;
   modifiedTime?: string;
   absoluteTitle?: boolean;
+  image?: string;
 }
 
 export function buildMetadata({
@@ -30,6 +31,7 @@ export function buildMetadata({
   publishedTime,
   modifiedTime,
   absoluteTitle = false,
+  image,
 }: BuildMetadataOptions): Metadata {
   const url = canonicalUrl(path);
   const shouldBlockIndex = noIndex || siteConfig.isPreview;
@@ -62,11 +64,26 @@ export function buildMetadata({
       description,
       ...(publishedTime ? { publishedTime } : {}),
       ...(modifiedTime ? { modifiedTime } : {}),
+      ...(image
+        ? {
+            images: [
+              {
+                url: image.startsWith("http") ? image : `${siteConfig.url}${image}`,
+                alt: absoluteTitle ? title : `${title} | ${siteConfig.name}`,
+              },
+            ],
+          }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: absoluteTitle ? title : `${title} | ${siteConfig.name}`,
       description,
+      ...(image
+        ? {
+            images: [image.startsWith("http") ? image : `${siteConfig.url}${image}`],
+          }
+        : {}),
     },
   };
 }

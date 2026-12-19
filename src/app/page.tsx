@@ -4,6 +4,8 @@ import { ArrowUpRight, CheckCircle2, Compass, Layers3, Cpu, Rocket } from "lucid
 import { servicesData } from "@/data/services";
 import { agencyCategories } from "@/data/agencyCatalogue";
 import { projectsData } from "@/data/projects";
+import { getFeaturedClientProject } from "@/data/clientProjects";
+import { FeaturedClientProject } from "@/components/case-study/FeaturedClientProject";
 import { buildMetadata, getWebPageSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
@@ -98,6 +100,7 @@ const whyAxtrevaPillars = [
 
 export default function HomePage() {
   const featuredProjects = projectsData.filter((p) => p.featured).slice(0, 4);
+  const featuredClient = getFeaturedClientProject();
 
   return (
     <>
@@ -259,6 +262,21 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 2B. SELECTED CLIENT WORK */}
+      {featuredClient && (
+        <section className="py-20 md:py-28 bg-white border-b border-[#E5EAF2]">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+            <SectionHeading
+              eyebrow="Selected Client Work"
+              title="Work built for real businesses."
+              description="A closer look at the digital experiences we create for the people and businesses behind them."
+              className="mb-14"
+            />
+            <FeaturedClientProject project={featuredClient} />
+          </div>
+        </section>
+      )}
 
       {/* 3. PRODUCT INNOVATION SECTION */}
       <section className="py-20 md:py-28 bg-white border-b border-[#E5EAF2]">

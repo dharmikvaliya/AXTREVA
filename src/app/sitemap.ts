@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/data/site";
 import { projectsData } from "@/data/projects";
+import { getPublishedClientProjects } from "@/data/clientProjects";
 import { serviceLandingPages } from "@/data/serviceLandingPages";
 import { agencyCategories } from "@/data/agencyCatalogue";
 import { getPublishedIndustries } from "@/data/industries";
@@ -52,6 +53,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
+  const clientProjectRoutes = getPublishedClientProjects().map((project) => ({
+    url: `${baseUrl}/projects/${project.slug}`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  }));
+
   const projectRoutes = projectsData.map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,
     lastModified: LAST_MODIFIED,
@@ -74,6 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...categoryRoutes,
     ...serviceRoutes,
     ...industryRoutes,
+    ...clientProjectRoutes,
     ...projectRoutes,
     ...publishedInsights,
   ];

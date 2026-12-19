@@ -32,6 +32,7 @@ const INDEXABLE_ROUTES = [
   "/creative",
   "/products",
   "/projects",
+  "/projects/avenro-studio",
   "/projects/ai-document-intelligence-platform",
   "/projects/talentflow-ai",
   "/projects/zerodha-clone",

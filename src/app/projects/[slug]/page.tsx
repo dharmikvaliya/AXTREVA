@@ -4,27 +4,47 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, ExternalLink, CheckCircle2, Layers3, AlertCircle, ShieldAlert } from "lucide-react";
 import { GithubIcon } from "@/components/ui/SocialIcons";
 import { projectsData } from "@/data/projects";
+import {
+  getClientProjectBySlug,
+  getPublishedClientProjects,
+} from "@/data/clientProjects";
 import { serviceLandingPages } from "@/data/serviceLandingPages";
 import {
   buildMetadata,
   canonicalUrl,
   FOUNDER_ID,
+  ORG_ID,
   getBreadcrumbSchema,
+  getWebPageSchema,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ClientCaseStudy } from "@/components/case-study/ClientCaseStudy";
 import { Button } from "@/components/ui/Button";
 import { TechBadge } from "@/components/ui/TechBadge";
 import { ProjectMockup } from "@/components/visuals/ProjectMockup";
 import { CtaSection } from "@/components/sections/CtaSection";
 
 export function generateStaticParams() {
-  return projectsData.map((project) => ({ slug: project.slug }));
+  const clientSlugs = getPublishedClientProjects().map((p) => ({ slug: p.slug }));
+  const engineeringSlugs = projectsData.map((project) => ({ slug: project.slug }));
+  return [...clientSlugs, ...engineeringSlugs];
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  const clientProject = getClientProjectBySlug(slug);
+  if (clientProject && clientProject.status === "published") {
+    return buildMetadata({
+      title: clientProject.seoTitle,
+      description: clientProject.metaDescription,
+      path: `/projects/${clientProject.slug}`,
+      absoluteTitle: true,
+      image: clientProject.heroImage.src,
+    });
+  }
+
   const project = projectsData.find((p) => p.slug === slug);
 
   if (!project) {
@@ -42,6 +62,52 @@ export default async function ProjectDetailPage({
   params,
 }: PageProps<"/projects/[slug]">) {
   const { slug } = await params;
+  const clientProject = getClientProjectBySlug(slug);
+  if (clientProject && clientProject.status === "published") {
+    const path = `/projects/${clientProject.slug}`;
+    const creativeWorkSchema = {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "@id": `${canonicalUrl(path)}#case-study`,
+      name: `${clientProject.projectTitle} — ${clientProject.projectType}`,
+      headline: `${clientProject.projectTitle}: ${clientProject.tagline}`,
+      description: clientProject.metaDescription,
+      url: canonicalUrl(path),
+      image: `${canonicalUrl(clientProject.heroImage.src)}`,
+      creator: { "@id": ORG_ID },
+      author: { "@id": FOUNDER_ID },
+      about: {
+        "@type": "Organization",
+        name: clientProject.clientName,
+        founder: {
+          "@type": "Person",
+          name: clientProject.clientFounder,
+        },
+      },
+    };
+
+    return (
+      <>
+        <JsonLd
+          data={[
+            getWebPageSchema({
+              title: clientProject.seoTitle,
+              description: clientProject.metaDescription,
+              path,
+            }),
+            creativeWorkSchema,
+            getBreadcrumbSchema([
+              { name: "Home", path: "/" },
+              { name: "Projects", path: "/projects" },
+              { name: clientProject.projectTitle, path },
+            ]),
+          ]}
+        />
+        <ClientCaseStudy project={clientProject} />
+      </>
+    );
+  }
+
   const project = projectsData.find((p) => p.slug === slug);
 
   if (!project) {
