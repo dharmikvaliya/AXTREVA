@@ -55,6 +55,7 @@ export default function FounderPage() {
                     alt="Dharmik Valiya — Founder & Technology Developer"
                     fill
                     sizes="(max-width: 1024px) 100vw, 360px"
+                    draggable={false}
                     className="object-cover object-top"
                     priority
                   />

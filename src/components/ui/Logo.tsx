@@ -18,8 +18,9 @@ export function AxtrevaLogo({
   return (
     <Link
       href="/"
+      draggable={false}
       aria-label="AXTREVA TECHNOLOGIES Home"
-      className={`inline-flex items-center gap-2.5 group select-none ${className}`}
+      className={`inline-flex items-center gap-2.5 group select-none no-drag ${className}`}
     >
       <svg
         width="32"

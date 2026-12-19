@@ -35,6 +35,38 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Reusable exceptions: keep forms, code, contact info, and articles selectable */
+input,
+textarea,
+select,
+[contenteditable="true"],
+[contenteditable=""],
+pre,
+code,
+kbd,
+samp,
+a[href^="mailto:"],
+a[href^="tel:"],
+.selectable-text,
+.selectable-text *,
+[data-selectable="true"],
+[data-selectable="true"] * {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Prevent native image dragging and accidental mobile touch callouts */
+img,
+picture,
+.no-drag {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* Subtle architectural grid background utility */

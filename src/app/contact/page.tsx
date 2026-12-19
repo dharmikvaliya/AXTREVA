@@ -67,7 +67,8 @@ export default function ContactPage() {
               <div className="pt-4 border-t border-[#E5EAF2] space-y-3">
                 <a
                   href={`mailto:${siteConfig.founder.email}`}
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-[#3B82F6] hover:text-[#2563EB] transition-colors"
+                  data-selectable="true"
+                  className="selectable-text inline-flex items-center gap-2 text-xs font-semibold text-[#3B82F6] hover:text-[#2563EB] transition-colors"
                 >
                   <Mail className="w-4 h-4" aria-hidden="true" />
                   {siteConfig.founder.email}

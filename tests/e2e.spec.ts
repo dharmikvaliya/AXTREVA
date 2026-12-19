@@ -187,4 +187,57 @@ test.describe("AXTREVA TECHNOLOGIES — Full Site Verification", () => {
       });
     }
   });
+
+  test("text selection & image drag protection preserves forms, contact info, and insights", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+
+    // 1. Hero heading and button have user-select: none and double-clicking does not select text
+    const heroHeading = page.getByRole("heading", { level: 1 }).first();
+    const heroUserSelect = await heroHeading.evaluate(
+      (el) => getComputedStyle(el).userSelect
+    );
+    expect(heroUserSelect).toBe("none");
+
+    await heroHeading.dblclick();
+    const selectedHero = await page.evaluate(() => window.getSelection()?.toString() ?? "");
+    expect(selectedHero).toBe("");
+
+    // 2. Logo is non-draggable and founder image has draggable="false"
+    const logoLink = page
+      .getByRole("link", { name: "AXTREVA TECHNOLOGIES Home" })
+      .first();
+    await expect(logoLink).toHaveAttribute("draggable", "false");
+    const founderImg = page.locator('img[alt*="Dharmik Valiya"]').first();
+    await founderImg.scrollIntoViewIfNeeded();
+    await expect(founderImg).toHaveAttribute("draggable", "false");
+
+    // 3. Contact email and form inputs remain selectable/editable
+    await page.goto("/contact");
+    const emailLink = page.locator('a[href^="mailto:"]').first();
+    const emailUserSelect = await emailLink.evaluate(
+      (el) => getComputedStyle(el).userSelect
+    );
+    expect(emailUserSelect).toBe("text");
+
+    const nameInput = page.locator("#fullName");
+    const inputUserSelect = await nameInput.evaluate(
+      (el) => getComputedStyle(el).userSelect
+    );
+    expect(inputUserSelect).toBe("text");
+    await nameInput.fill("Test User");
+    await nameInput.selectText();
+    await expect(nameInput).toHaveValue("Test User");
+
+    // 4. Insights article content remains selectable
+    await page.goto("/insights/what-is-rag-in-artificial-intelligence");
+    const article = page.locator('article[data-selectable="true"]');
+    await expect(article).toBeVisible();
+    const articleUserSelect = await article.evaluate(
+      (el) => getComputedStyle(el).userSelect
+    );
+    expect(articleUserSelect).toBe("text");
+  });
 });

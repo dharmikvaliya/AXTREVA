@@ -72,6 +72,7 @@ export function CreativeGallery() {
                   alt={item.title}
                   width={320}
                   height={220}
+                  draggable={false}
                   unoptimized={item.imageSrc.endsWith(".svg")}
                   className="max-h-52 w-auto object-contain rounded-lg"
                 />
@@ -135,6 +136,7 @@ export function CreativeGallery() {
                         src={vid.posterSrc}
                         alt={vid.title}
                         fill
+                        draggable={false}
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                         className="object-cover"
                       />

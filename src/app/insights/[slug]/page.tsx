@@ -70,7 +70,10 @@ export default async function InsightDetailPage({
   };
 
   return (
-    <article className="py-16 sm:py-24 bg-white">
+    <article
+      className="py-16 sm:py-24 bg-white selectable-text"
+      data-selectable="true"
+    >
       <JsonLd
         data={[
           articleSchema,

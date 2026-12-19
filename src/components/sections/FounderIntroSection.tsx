@@ -19,6 +19,7 @@ export function FounderIntroSection() {
                     alt="Dharmik Valiya, Founder of AXTREVA TECHNOLOGIES"
                     width={80}
                     height={80}
+                    draggable={false}
                     className="object-cover object-top w-full h-full"
                   />
                 </div>
