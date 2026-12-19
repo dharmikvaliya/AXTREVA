@@ -1,17 +1,34 @@
 import type { Metadata } from "next";
+import { buildMetadata, getBreadcrumbSchema, getWebPageSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { InsightsDirectory } from "@/components/sections/InsightsDirectory";
 import { CtaSection } from "@/components/sections/CtaSection";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Insights",
   description:
-    "Engineering notes and upcoming technical briefs from AXTREVA TECHNOLOGIES on SaaS, AI & Machine Learning, AI Agents, Automation, and Cybersecurity.",
-  alternates: { canonical: "/insights" },
-};
+    "Engineering notes and technical guides from AXTREVA TECHNOLOGIES on SaaS, AI & Machine Learning, AI Agents, Automation, and Software Engineering.",
+  path: "/insights",
+});
 
 export default function InsightsPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          getWebPageSchema({
+            title: "Insights | AXTREVA TECHNOLOGIES",
+            description:
+              "Engineering notes and technical guides from AXTREVA TECHNOLOGIES.",
+            path: "/insights",
+            type: "CollectionPage",
+          }),
+          getBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Insights", path: "/insights" },
+          ]),
+        ]}
+      />
       <section className="bg-white bg-arch-grid border-b border-[#E5EAF2] py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="max-w-3xl">

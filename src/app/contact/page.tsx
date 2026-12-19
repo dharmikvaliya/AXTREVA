@@ -1,19 +1,38 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ArrowUpRight, Mail, ShieldCheck } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
 import { siteConfig } from "@/data/site";
+import { buildMetadata, getBreadcrumbSchema, getWebPageSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ContactForm } from "@/components/sections/ContactForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Contact",
   description:
-    "Start a SaaS, AI, or custom software engineering project with AXTREVA TECHNOLOGIES.",
-  alternates: { canonical: "/contact" },
-};
+    "Start a website, SaaS, AI automation, or custom software engineering project with AXTREVA TECHNOLOGIES.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
-    <section className="bg-[#F5F8FC] py-16 sm:py-24">
+    <>
+      <JsonLd
+        data={[
+          getWebPageSchema({
+            title: "Contact | AXTREVA TECHNOLOGIES",
+            description:
+              "Start a website, SaaS, AI automation, or custom software project with AXTREVA TECHNOLOGIES.",
+            path: "/contact",
+            type: "ContactPage",
+          }),
+          getBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ]),
+        ]}
+      />
+      <section className="bg-[#F5F8FC] py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
@@ -80,12 +99,19 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-[#E5EAF2] bg-white p-6 sm:p-8 shadow-[0_4px_20px_-2px_rgba(11,16,32,0.05)]">
+            <Suspense
+              fallback={
+                <div className="rounded-2xl border border-[#E5EAF2] bg-white p-8 text-sm text-[#526176]">
+                  Loading enquiry form...
+                </div>
+              }
+            >
               <ContactForm />
-            </div>
+            </Suspense>
           </div>
         </div>
       </div>
     </section>
+    </>
   );
 }

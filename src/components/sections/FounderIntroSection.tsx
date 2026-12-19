@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Globe } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
 import { founderData } from "@/data/founder";
 import { Button } from "@/components/ui/Button";
@@ -55,6 +55,15 @@ export function FounderIntroSection() {
               </div>
 
               <div className="mt-5 flex flex-wrap gap-2">
+                <a
+                  href={founderData.portfolioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5EAF2] text-xs font-medium text-[#0B1020] hover:bg-[#F5F8FC] transition-colors"
+                >
+                  <Globe className="w-3.5 h-3.5" aria-hidden="true" />
+                  Portfolio
+                </a>
                 <a
                   href={founderData.githubUrl}
                   target="_blank"

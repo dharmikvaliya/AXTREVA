@@ -5,17 +5,15 @@ const contactSchema = z.object({
   fullName: z.string().trim().min(2, "Please enter your full name (at least 2 characters).").max(100),
   businessEmail: z.string().trim().email("Please enter a valid business email address.").max(150),
   companyName: z.string().trim().max(120).optional().default(""),
-  projectType: z.enum([
-    "SaaS Development",
-    "AI Development",
-    "AI Automation",
-    "Website / Web Application",
-    "Custom Software",
-    "Cybersecurity",
-    "Data & ML",
-    "Other",
-  ]),
+  phoneOrWhatsapp: z.string().trim().max(40).optional().default(""),
+  businessIndustry: z.string().trim().max(80).optional().default(""),
+  existingWebsite: z.string().trim().max(200).optional().default(""),
+  existingInstagram: z.string().trim().max(120).optional().default(""),
+  projectType: z.string().trim().min(2, "Please select a primary project or enquiry type.").max(100),
+  selectedServices: z.array(z.string().trim().max(80)).max(12).optional().default([]),
   budgetRange: z.string().trim().max(60).optional().default(""),
+  timeline: z.string().trim().max(60).optional().default(""),
+  preferredContactMethod: z.enum(["Email", "WhatsApp", "Call"]).optional().default("Email"),
   projectDescription: z
     .string()
     .trim()

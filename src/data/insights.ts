@@ -10,49 +10,555 @@ export const insightCategories = [
 
 export type InsightCategory = (typeof insightCategories)[number];
 
+export interface InsightSection {
+  id: string;
+  heading: string;
+  body: string;
+}
+
 export interface InsightArticle {
   slug: string;
   title: string;
+  description: string;
   category: InsightCategory;
-  excerpt: string;
-  publishedAt?: string;
-  readingTime?: string;
-  status: "upcoming" | "published";
-  sections: {
-    heading: string;
-    body: string;
-  }[];
+  authorName: string;
+  authorUrl: string;
+  publishedAt: string;
+  modifiedAt: string;
+  readingTime: string;
+  status: "published" | "draft";
+  sections: InsightSection[];
+  relatedSlugs: string[];
+  relatedServiceSlugs: string[];
 }
 
-// Expandable content system: currently curated editorial outlines/briefs are marked as upcoming
-// so no fabricated statistics or fake publication claims are presented.
-export const insightsData: InsightArticle[] = [];
-
-export const upcomingEditorialTopics: {
-  slug: string;
-  category: InsightCategory;
-  title: string;
-  summary: string;
-}[] = [
+export const insightsData: InsightArticle[] = [
   {
-    slug: "evidence-grounded-ai-agents",
-    category: "AI Agents",
-    title: "Designing Evidence-Grounded Multi-Agent Pipelines with Deterministic Schemas",
-    summary:
-      "Architectural notes on pairing LLM reasoning with Zod validation and verbatim source grounding.",
-  },
-  {
-    slug: "local-vs-cloud-rag-architectures",
+    slug: "what-is-rag-in-artificial-intelligence",
+    title: "What Is RAG in Artificial Intelligence? A Practical Engineering Guide",
+    description:
+      "How Retrieval-Augmented Generation (RAG) grounds LLM responses in private business documents using embeddings and HNSW vector search.",
     category: "AI & Machine Learning",
-    title: "Comparing HNSW Vector Retrieval with Local Embeddings vs. Cloud APIs",
-    summary:
-      "Trade-offs in latency, privacy, and chunking strategy when engineering document intelligence systems.",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-10",
+    modifiedAt: "2026-12-19",
+    readingTime: "5 min read",
+    status: "published",
+    sections: [
+      {
+        id: "why-rag-matters",
+        heading: "Why Standard LLMs Struggle With Business Data",
+        body: "Large Language Models are trained on broad public text, which means they do not know your internal SOPs, product manuals, or recent PDFs. Prompting a model without retrieved context increases the risk of plausible-sounding but incorrect answers.",
+      },
+      {
+        id: "how-rag-works",
+        heading: "How a RAG Pipeline Works Step by Step",
+        body: "In a Retrieval-Augmented Generation pipeline, documents are parsed and split into overlapping chunks, converted into vector embeddings (using models such as Ollama nomic-embed-text or OpenAI embeddings), and indexed with fast approximate nearest-neighbor structures like HNSW. When a user asks a question, the system retrieves the closest matching chunks and passes them as grounded context to the language model.",
+      },
+      {
+        id: "practical-tradeoffs",
+        heading: "Chunking, Latency, and Privacy Trade-Offs",
+        body: "Real-world RAG accuracy depends heavily on chunk size, metadata filtering, and keeping the vector index synchronized when source documents change. Teams handling sensitive internal documents can pair MongoDB vector storage with local models via Ollama, or use cloud APIs when lower operational overhead is preferred.",
+      },
+    ],
+    relatedSlugs: ["how-small-businesses-can-use-ai-automation"],
+    relatedServiceSlugs: ["ai-chatbot-development", "ai-agent-development"],
   },
   {
-    slug: "idempotent-saas-integrations",
+    slug: "how-small-businesses-can-use-ai-automation",
+    title: "How Small Businesses Can Use AI Automation Without Over-Engineering",
+    description:
+      "Practical ways small businesses can automate lead triage, customer support drafts, and document extraction while keeping human oversight.",
+    category: "Automation",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-14",
+    modifiedAt: "2026-12-19",
+    readingTime: "4 min read",
+    status: "published",
+    sections: [
+      {
+        id: "start-with-bottlenecks",
+        heading: "Start With Repetitive Operational Bottlenecks",
+        body: "Small businesses rarely need complex autonomous systems on day one. The highest-clarity starting points are tasks where information arrives in unstructured text—such as website enquiries, support emails, resumes, or PDF invoices—and needs to be organized into structured records.",
+      },
+      {
+        id: "schema-validation",
+        heading: "Combine AI With Strict Validation and Human Review",
+        body: "Instead of letting an AI model send unverified messages directly to customers, reliable business automation uses strict schema validation (such as Zod in Node.js) to extract structured fields, route leads, and prepare draft responses for quick human approval.",
+      },
+      {
+        id: "connecting-tools",
+        heading: "Connect Existing Websites, Forms, and CRMs",
+        body: "By connecting your website contact form, WhatsApp workflow, email notifications, and internal dashboard via clean REST APIs and webhooks, your team eliminates manual copy-pasting while retaining full control.",
+      },
+    ],
+    relatedSlugs: ["what-is-rag-in-artificial-intelligence"],
+    relatedServiceSlugs: ["ai-automation", "website-development"],
+  },
+  // Editorial Roadmap Drafts (noindex until reviewed & published)
+  {
+    slug: "how-much-does-a-business-website-cost-in-india",
+    title: "How Much Does a Business Website Cost in India?",
+    description: "Editorial draft: transparent breakdown of scope, design, and integration factors affecting website cost in India.",
+    category: "Software Engineering",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "scope-factors",
+        heading: "Key Factors That Determine Website Cost",
+        body: "Draft in preparation covering page count, custom UI components, WhatsApp/CRM integrations, and technical SEO setup.",
+      },
+    ],
+    relatedSlugs: ["what-is-rag-in-artificial-intelligence"],
+    relatedServiceSlugs: ["website-development"],
+  },
+  {
+    slug: "how-to-create-a-whatsapp-ordering-website",
+    title: "How to Create a WhatsApp Ordering Website",
+    description: "Editorial draft: structuring product catalogues and pre-filled WhatsApp order messages for local businesses.",
     category: "SaaS",
-    title: "Idempotency and Failover Patterns in Modern SaaS Backend APIs",
-    summary:
-      "Practical patterns for preventing duplicate operations and handling third-party webhook retries.",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "catalogue-ux",
+        heading: "Catalogue Structure & Order Formatting",
+        body: "Draft in preparation covering mobile-first product browsing and structured WhatsApp message links.",
+      },
+    ],
+    relatedSlugs: ["how-small-businesses-can-use-ai-automation"],
+    relatedServiceSlugs: ["website-development", "ecommerce-development"],
+  },
+  {
+    slug: "website-vs-instagram-for-small-businesses",
+    title: "Website vs Instagram for Small Businesses",
+    description: "Editorial draft: why social discovery and owned website conversion work best together.",
+    category: "Technology Trends",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "owned-vs-rented",
+        heading: "Discovery on Social vs. Conversion on Owned Web",
+        body: "Draft in preparation comparing search visibility, structured service comparison, and direct enquiry capture.",
+      },
+    ],
+    relatedSlugs: ["how-small-businesses-can-use-ai-automation"],
+    relatedServiceSlugs: ["website-development"],
+  },
+  {
+    slug: "custom-website-vs-shopify",
+    title: "Custom Website vs Shopify",
+    description: "Editorial draft: choosing between hosted store builders and custom Next.js e-commerce engineering.",
+    category: "Software Engineering",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "tradeoffs",
+        heading: "When Hosted Builders Fit vs. Custom Engineering",
+        body: "Draft in preparation comparing speed-to-launch, recurring app costs, and custom workflow flexibility.",
+      },
+    ],
+    relatedSlugs: ["what-is-rag-in-artificial-intelligence"],
+    relatedServiceSlugs: ["ecommerce-development", "custom-software-development"],
+  },
+  {
+    slug: "how-ai-chatbots-help-customer-support",
+    title: "How AI Chatbots Help Customer Support",
+    description: "Editorial draft: grounding support assistants in real documentation with clean human escalation.",
+    category: "AI Agents",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "grounded-support",
+        heading: "Grounded Answers and Escalation Paths",
+        body: "Draft in preparation covering RAG-backed FAQ resolution and ticketing handoffs.",
+      },
+    ],
+    relatedSlugs: ["what-is-rag-in-artificial-intelligence"],
+    relatedServiceSlugs: ["ai-chatbot-development"],
+  },
+  {
+    slug: "how-to-build-a-saas-mvp",
+    title: "How to Build a SaaS MVP",
+    description: "Editorial draft: scoping v1 SaaS features, authentication, and data models without over-engineering.",
+    category: "SaaS",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "mvp-scoping",
+        heading: "Defining a Focused V1 SaaS Scope",
+        body: "Draft in preparation covering core workflows, multi-tenant auth, and iterative launch.",
+      },
+    ],
+    relatedSlugs: ["how-small-businesses-can-use-ai-automation"],
+    relatedServiceSlugs: ["mvp-development", "saas-development"],
+  },
+  {
+    slug: "how-to-sell-perfumes-online-in-india",
+    title: "How to Sell Perfumes Online in India",
+    description: "Editorial draft: storefront UX, fragrance notes presentation, and mobile checkout flows for Indian D2C brands.",
+    category: "Technology Trends",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "d2c-storefront",
+        heading: "Presenting Product Variants and Building Trust",
+        body: "Draft in preparation covering D2C storefront architecture and WhatsApp-assisted order flows.",
+      },
+    ],
+    relatedSlugs: ["how-small-businesses-can-use-ai-automation"],
+    relatedServiceSlugs: ["ecommerce-development"],
+  },
+  {
+    slug: "how-local-retailers-can-start-selling-online",
+    title: "How Local Retailers Can Start Selling Online",
+    description: "Editorial draft: practical steps for local shops in Gujarat and across India to launch an online catalogue.",
+    category: "Automation",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "local-digital",
+        heading: "From Physical Inventory to Online Discovery",
+        body: "Draft in preparation covering catalogue digitization, local SEO basics, and direct ordering.",
+      },
+    ],
+    relatedSlugs: ["how-small-businesses-can-use-ai-automation"],
+    relatedServiceSlugs: ["ecommerce-development", "website-development"],
+  },
+  {
+    slug: "how-to-choose-a-website-development-company",
+    title: "How to Choose a Website Development Company",
+    description: "Editorial draft: evaluating code ownership, technical SEO, and communication before hiring a dev partner.",
+    category: "Software Engineering",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "evaluation-criteria",
+        heading: "Questions to Ask Before Starting",
+        body: "Draft in preparation covering repository ownership, performance hygiene, and realistic scope.",
+      },
+    ],
+    relatedSlugs: ["what-is-rag-in-artificial-intelligence"],
+    relatedServiceSlugs: ["website-development", "custom-software-development"],
+  },
+  {
+    slug: "ai-automation-vs-traditional-automation",
+    title: "AI Automation vs Traditional Automation",
+    description: "Editorial draft: understanding when deterministic scripts suffice vs. when LLM reasoning adds value.",
+    category: "AI Agents",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "comparison",
+        heading: "Structured Triggers vs. Unstructured Reasoning",
+        body: "Draft in preparation comparing deterministic webhook pipelines with schema-validated AI agents.",
+      },
+    ],
+    relatedSlugs: ["how-small-businesses-can-use-ai-automation"],
+    relatedServiceSlugs: ["ai-automation", "ai-agent-development"],
+  },
+  // Phase 16 Agency & Digital Marketing Editorial Roadmap (Drafts)
+  {
+    slug: "how-instagram-marketing-helps-local-businesses-grow",
+    title: "How Instagram Marketing Helps Local Businesses Grow",
+    description: "Editorial draft: profile optimization, local content pillars, and genuine DM/WhatsApp enquiry pathways.",
+    category: "Technology Trends",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "local-instagram",
+        heading: "Turning Profile Visits into Real Enquiries",
+        body: "Draft in preparation covering bio clarity, local highlights, and organic Reels consistency.",
+      },
+    ],
+    relatedSlugs: ["how-small-businesses-can-use-ai-automation"],
+    relatedServiceSlugs: ["website-development"],
+  },
+  {
+    slug: "meta-ads-vs-google-ads-for-small-businesses",
+    title: "Meta Ads vs Google Ads for Small Businesses",
+    description: "Editorial draft: comparing discovery-driven Instagram/Facebook ads against high-intent Google Search campaigns.",
+    category: "Technology Trends",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "ads-comparison",
+        heading: "Intent Capture vs. Visual Discovery",
+        body: "Draft in preparation comparing CPC, CPL, creative testing, and budget planning across platforms.",
+      },
+    ],
+    relatedSlugs: ["how-small-businesses-can-use-ai-automation"],
+    relatedServiceSlugs: ["website-development", "ecommerce-development"],
+  },
+  {
+    slug: "what-is-geo-generative-engine-optimization",
+    title: "What Is GEO (Generative Engine Optimization)?",
+    description: "Editorial draft: how verifiable entities, structured data, and first-party evidence help AI search engines cite your brand.",
+    category: "AI & Machine Learning",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "geo-overview",
+        heading: "SEO vs. AEO vs. GEO Explained Simply",
+        body: "Draft in preparation covering Schema.org entity clarity and answer-first technical documentation.",
+      },
+    ],
+    relatedSlugs: ["what-is-rag-in-artificial-intelligence"],
+    relatedServiceSlugs: ["website-development"],
+  },
+  {
+    slug: "how-much-do-meta-ads-cost-in-india",
+    title: "How Much Do Meta Ads Cost in India?",
+    description: "Editorial draft: understanding ad spend vs. agency management fees, CPM, CPC, and realistic testing budgets.",
+    category: "Technology Trends",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "meta-budgeting",
+        heading: "Separating Ad Spend from Management Fees",
+        body: "Draft in preparation explaining auction dynamics, audience size, and creative fatigue.",
+      },
+    ],
+    relatedSlugs: ["how-small-businesses-can-use-ai-automation"],
+    relatedServiceSlugs: ["ecommerce-development"],
+  },
+  {
+    slug: "how-to-optimize-instagram-profile-for-business-leads",
+    title: "How to Optimize an Instagram Profile for Business Leads",
+    description: "Editorial draft: searchable display names, clear value propositions, pinned posts, and WhatsApp links.",
+    category: "Technology Trends",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "profile-audit",
+        heading: "Bio, Highlights, and Action Buttons",
+        body: "Draft in preparation covering structured profile optimization without clickbait.",
+      },
+    ],
+    relatedSlugs: ["how-small-businesses-can-use-ai-automation"],
+    relatedServiceSlugs: ["website-development"],
+  },
+  {
+    slug: "why-every-business-needs-both-website-and-instagram",
+    title: "Why Every Business Needs Both a Website and Instagram",
+    description: "Editorial draft: combining social discovery on Instagram with owned search visibility and trust on your website.",
+    category: "Software Engineering",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "owned-plus-social",
+        heading: "Social Attention + Owned Infrastructure",
+        body: "Draft in preparation explaining why websites anchor Google Search, AI Search, and structured catalogues.",
+      },
+    ],
+    relatedSlugs: ["how-small-businesses-can-use-ai-automation"],
+    relatedServiceSlugs: ["website-development", "ecommerce-development"],
+  },
+  {
+    slug: "whatsapp-automation-for-customer-enquiries",
+    title: "WhatsApp Automation for Customer Enquiries",
+    description: "Editorial draft: using official WhatsApp Business APIs and n8n workflows to reply faster without spam.",
+    category: "Automation",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "official-whatsapp",
+        heading: "Compliant Enquiry Routing and CRM Sync",
+        body: "Draft in preparation covering official API templates, consent, and human handover.",
+      },
+    ],
+    relatedSlugs: ["how-small-businesses-can-use-ai-automation"],
+    relatedServiceSlugs: ["ai-automation", "ai-chatbot-development"],
+  },
+  {
+    slug: "branding-mistakes-new-businesses-make",
+    title: "Branding Mistakes New Businesses Make",
+    description: "Editorial draft: avoiding inconsistent colours, illegible marks at avatar sizes, and cluttered layouts.",
+    category: "Technology Trends",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "brand-consistency",
+        heading: "Building a Scalable Visual System",
+        body: "Draft in preparation covering SVG marks, typography hierarchy, and contrast rules.",
+      },
+    ],
+    relatedSlugs: ["how-small-businesses-can-use-ai-automation"],
+    relatedServiceSlugs: ["website-development"],
+  },
+  {
+    slug: "how-reels-and-short-videos-increase-brand-discovery",
+    title: "How Reels and Short Videos Increase Brand Discovery",
+    description: "Editorial draft: structuring the first 3 seconds, safe-zone captions, and clear product storytelling.",
+    category: "Technology Trends",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "vertical-video",
+        heading: "Hook, Value, and Clean Safe-Zone Pacing",
+        body: "Draft in preparation covering 9:16 vertical motion graphics and product demos.",
+      },
+    ],
+    relatedSlugs: ["how-small-businesses-can-use-ai-automation"],
+    relatedServiceSlugs: ["website-development"],
+  },
+  {
+    slug: "how-ai-chatbots-and-instagram-automation-work-together",
+    title: "How AI Chatbots and Instagram Automation Work Together",
+    description: "Editorial draft: connecting grounded FAQ assistants to official messaging triggers and lead forms.",
+    category: "AI Agents",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "connected-messaging",
+        heading: "Unified Enquiry Handling Across Web and Social",
+        body: "Draft in preparation covering official Meta webhooks, RAG grounding, and escalation.",
+      },
+    ],
+    relatedSlugs: ["what-is-rag-in-artificial-intelligence"],
+    relatedServiceSlugs: ["ai-chatbot-development", "ai-automation"],
+  },
+  {
+    slug: "digital-marketing-checklist-for-new-brands",
+    title: "Digital Marketing Checklist for New Brands",
+    description: "Editorial draft: the foundational sequence from website and SEO to social profiles and analytics.",
+    category: "Technology Trends",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "launch-checklist",
+        heading: "Foundation Before Paid Spend",
+        body: "Draft in preparation covering landing page speed, tracking hygiene, and organic clarity.",
+      },
+    ],
+    relatedSlugs: ["how-small-businesses-can-use-ai-automation"],
+    relatedServiceSlugs: ["website-development"],
+  },
+  {
+    slug: "how-to-launch-a-perfume-brand-online",
+    title: "How to Launch a Perfume Brand Online",
+    description: "Editorial draft: fragrance storytelling, bottle photography planning, catalogue websites, and WhatsApp ordering.",
+    category: "Technology Trends",
+    authorName: "Dharmik Valiya",
+    authorUrl: "/founder",
+    publishedAt: "2026-12-19",
+    modifiedAt: "2026-12-19",
+    readingTime: "Draft",
+    status: "draft",
+    sections: [
+      {
+        id: "perfume-launch",
+        heading: "From Packaging Concept to D2C Storefront",
+        body: "Draft in preparation covering note pyramids, sample kits, and repeat-customer follow-ups.",
+      },
+    ],
+    relatedSlugs: ["how-small-businesses-can-use-ai-automation"],
+    relatedServiceSlugs: ["ecommerce-development"],
   },
 ];

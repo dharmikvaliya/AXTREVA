@@ -11,6 +11,10 @@ export interface ProjectItem {
   technologies: string[];
   features: string[];
   challenges: string[];
+  developmentApproach?: string;
+  verifiedResults?: string[];
+  limitations?: string[];
+  relatedServiceSlugs?: string[];
   githubUrl?: string;
   liveUrl?: string;
   secondaryLiveUrl?: string;

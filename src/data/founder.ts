@@ -5,7 +5,7 @@ export const founderData = {
   location: "Gujarat, India",
   githubUrl: "https://github.com/dharmikvaliya",
   linkedinUrl: "https://www.linkedin.com/in/dharmikvaliya",
-  portfolioUrl: "https://portfolio-i8pj.vercel.app/",
+  portfolioUrl: "https://dharmikvaliya.vercel.app/",
   avatarUrl: "/images/dharmik-valiya.jpg",
   introParagraphs: [
     "I'm Dharmik Valiya, a computer engineering student and technology developer interested in building practical software products and intelligent applications.",

@@ -1,19 +1,36 @@
 import type { Metadata } from "next";
 import { productsData } from "@/data/products";
+import { buildMetadata, getBreadcrumbSchema, getWebPageSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ProductCard } from "@/components/sections/ProductCard";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import { CtaSection } from "@/components/sections/CtaSection";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Products",
   description:
     "Explore AXTREVA TECHNOLOGIES upcoming SaaS product roadmap across AI document intelligence, workflow automation, and LLM evaluation.",
-  alternates: { canonical: "/products" },
-};
+  path: "/products",
+});
 
 export default function ProductsPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          getWebPageSchema({
+            title: "Products | AXTREVA TECHNOLOGIES",
+            description:
+              "Explore AXTREVA TECHNOLOGIES upcoming SaaS product roadmap.",
+            path: "/products",
+            type: "CollectionPage",
+          }),
+          getBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Products", path: "/products" },
+          ]),
+        ]}
+      />
       <section className="bg-white bg-arch-grid border-b border-[#E5EAF2] py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="max-w-3xl">

@@ -1,0 +1,29 @@
+# AXTREVA TECHNOLOGIES
+
+> Technology & Product Innovation Company based in Gujarat, India, serving businesses and startups in India and internationally.
+
+- Website: https://axtreva.vercel.app/
+- Founder: Dharmik Valiya (https://axtreva.vercel.app/founder)
+- Founder Portfolio: https://dharmikvaliya.vercel.app/
+- GitHub: https://github.com/dharmikvaliya
+- LinkedIn: https://www.linkedin.com/in/dharmikvaliya
+- Instagram: https://www.instagram.com/axtreva.tech/
+- Contact: dharmikvaliya05@gmail.com
+
+## Core Services
+- [Website Development](https://axtreva.vercel.app/services/website-development): Business websites, responsive landing pages, and WhatsApp-ready enquiry flows.
+- [E-Commerce Development](https://axtreva.vercel.app/services/ecommerce-development): Online stores, product catalogues, checkout flows, and order management.
+- [AI Automation](https://axtreva.vercel.app/services/ai-automation): Business workflow automation, CRM sync, and API integrations.
+- [AI Agent Development](https://axtreva.vercel.app/services/ai-agent-development): Tool-using AI agents with schema validation and human oversight.
+- [AI Chatbot Development](https://axtreva.vercel.app/services/ai-chatbot-development): Knowledge-grounded customer support and document Q&A assistants.
+- [Custom Software Development](https://axtreva.vercel.app/services/custom-software-development): Tailored full-stack web applications and internal tools.
+- [SaaS Development](https://axtreva.vercel.app/services/saas-development): Multi-tenant SaaS platforms, dashboards, and subscription architectures.
+- [MVP Development](https://axtreva.vercel.app/services/mvp-development): Rapid, structured minimum viable products for startups.
+- [MERN Stack Development](https://axtreva.vercel.app/services/mern-stack-development): MongoDB, Express.js, React, and Node.js applications.
+
+## Verified Founder Engineering Showcase
+- [AI Document Intelligence Platform](https://axtreva.vercel.app/projects/ai-document-intelligence-platform)
+- [TalentFlow AI](https://axtreva.vercel.app/projects/talentflow-ai)
+- [Zerodha Clone](https://axtreva.vercel.app/projects/zerodha-clone)
+- [SigmaGPT](https://axtreva.vercel.app/projects/sigmagpt)
+- [PayMesh](https://axtreva.vercel.app/projects/paymesh)

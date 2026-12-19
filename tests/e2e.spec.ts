@@ -4,6 +4,11 @@ const routes = [
   "/",
   "/about",
   "/services",
+  "/services/category/web-software-development",
+  "/packages",
+  "/industries",
+  "/industries/perfume-brands",
+  "/creative",
   "/products",
   "/projects",
   "/projects/ai-document-intelligence-platform",
@@ -32,10 +37,10 @@ test.describe("AXTREVA TECHNOLOGIES — Full Site Verification", () => {
     });
 
     await page.goto("/");
-    await expect(page).toHaveTitle(/AXTREVA TECHNOLOGIES/);
+    await expect(page).toHaveTitle(/AXTREVA/);
     await expect(
       page.getByRole("heading", {
-        name: /WE TURN IDEAS INTO INTELLIGENT DIGITAL PRODUCTS/i,
+        name: /Everything Your Business Needs to Grow Digitally/i,
       })
     ).toBeVisible();
     await expect(

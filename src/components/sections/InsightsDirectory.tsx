@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import {
   insightCategories,
-  upcomingEditorialTopics,
+  insightsData,
   type InsightCategory,
 } from "@/data/insights";
 import { TechBadge } from "@/components/ui/TechBadge";
@@ -13,10 +13,11 @@ import { TechBadge } from "@/components/ui/TechBadge";
 export function InsightsDirectory() {
   const [selectedCategory, setSelectedCategory] = useState<"All" | InsightCategory>("All");
 
-  const filteredTopics =
+  const publishedArticles = insightsData.filter((item) => item.status === "published");
+  const filteredArticles =
     selectedCategory === "All"
-      ? upcomingEditorialTopics
-      : upcomingEditorialTopics.filter((item) => item.category === selectedCategory);
+      ? publishedArticles
+      : publishedArticles.filter((item) => item.category === selectedCategory);
 
   return (
     <div className="space-y-8">
@@ -52,33 +53,41 @@ export function InsightsDirectory() {
         ))}
       </div>
 
-      {filteredTopics.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {filteredTopics.map((topic) => (
+      {filteredArticles.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {filteredArticles.map((article) => (
             <article
-              key={topic.slug}
-              className="rounded-xl border border-[#E5EAF2] bg-white p-6 flex flex-col justify-between"
+              key={article.slug}
+              className="rounded-xl border border-[#E5EAF2] bg-white p-6 sm:p-7 flex flex-col justify-between hover:border-[#CBD5E1] transition-colors"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <TechBadge label={topic.category} variant="blue" />
+                  <TechBadge label={article.category} variant="blue" />
                   <span className="text-[11px] font-mono text-[#526176]">
-                    Upcoming Brief
+                    {article.readingTime} · {article.publishedAt}
                   </span>
                 </div>
-                <h2 className="font-display text-xl font-bold text-[#0B1020] leading-snug">
-                  {topic.title}
-                </h2>
+                <Link href={`/insights/${article.slug}`} className="group block">
+                  <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0B1020] leading-snug group-hover:text-[#3B82F6] transition-colors">
+                    {article.title}
+                  </h2>
+                </Link>
                 <p className="mt-2.5 text-sm text-[#526176] leading-relaxed">
-                  {topic.summary}
+                  {article.description}
                 </p>
               </div>
-              <div className="mt-6 pt-4 border-t border-[#E5EAF2]">
+              <div className="mt-6 pt-4 border-t border-[#E5EAF2] flex items-center justify-between">
                 <Link
-                  href={`/insights/${topic.slug}`}
+                  href={article.authorUrl}
+                  className="text-xs font-medium text-[#526176] hover:text-[#0B1020]"
+                >
+                  By {article.authorName}
+                </Link>
+                <Link
+                  href={`/insights/${article.slug}`}
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3B82F6] hover:text-[#2563EB]"
                 >
-                  View Editorial Outline
+                  Read Article
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               </div>
@@ -92,8 +101,8 @@ export function InsightsDirectory() {
             Articles in &ldquo;{selectedCategory}&rdquo; are in preparation
           </h2>
           <p className="mt-2 text-sm text-[#526176]">
-            We publish engineering notes only when backed by real builds and verified
-            benchmarks—never filler content.
+            We publish engineering notes only after technical review—never unverified
+            filler content.
           </p>
         </div>
       )}

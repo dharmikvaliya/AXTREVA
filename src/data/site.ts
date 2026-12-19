@@ -3,24 +3,33 @@ export interface NavItem {
   href: string;
 }
 
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://axtreva.vercel.app";
+
 export const siteConfig = {
   name: "AXTREVA TECHNOLOGIES",
   shortName: "AXTREVA",
-  tagline: "BUILD. AUTOMATE. SECURE. EVOLVE.",
-  positioning: "Technology & Product Innovation Company",
+  tagline: "BUILD. BRAND. AUTOMATE. GROW.",
+  positioning: "Technology, Digital Product & Growth Agency",
   mission:
-    "To transform business ideas and real-world problems into scalable digital products through software engineering, SaaS development, artificial intelligence and intelligent automation.",
+    "To bring software engineering, AI automation, digital presence, and creative systems together so businesses can launch, automate operations, and grow sustainably.",
   vision:
-    "To become a technology company that builds useful digital products, develops intelligent systems and creates technology that helps businesses grow.",
+    "To become a trusted digital partner for startups and growing businesses—combining engineering rigour with practical AI, design, and search visibility.",
   description:
-    "AXTREVA TECHNOLOGIES is a technology and product innovation company focused on SaaS platforms, AI-powered applications, intelligent automation, and full-stack software engineering.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://axtreva.com",
+    "AXTREVA brings technology, design, digital marketing and intelligent automation together to help businesses build their brand, establish their online presence and grow their operations.",
+  url: rawSiteUrl.replace(/\/+$/, ""),
+  region: "Gujarat, India",
+  serviceArea: ["Gujarat, India", "India", "International"],
+  languages: ["en"],
+  isPreview: process.env.VERCEL_ENV === "preview",
+  social: {
+    instagram: "https://www.instagram.com/axtreva.tech/",
+  },
   founder: {
     name: "Dharmik Valiya",
     email: "dharmikvaliya05@gmail.com",
     github: "https://github.com/dharmikvaliya",
     linkedin: "https://www.linkedin.com/in/dharmikvaliya",
-    portfolio: "https://portfolio-i8pj.vercel.app/",
+    portfolio: "https://dharmikvaliya.vercel.app/",
   },
   navItems: [
     { label: "Home", href: "/" },

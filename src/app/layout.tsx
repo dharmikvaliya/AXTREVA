@@ -3,7 +3,14 @@ import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { Analytics } from "@/components/analytics/Analytics";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/data/site";
+import {
+  getOrganizationSchema,
+  getWebSiteSchema,
+  getFounderPersonSchema,
+} from "@/lib/seo";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,63 +30,61 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
+const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "AXTREVA TECHNOLOGIES | Technology & Product Innovation",
+    default: "Website Development & AI Automation | AXTREVA",
     template: "%s | AXTREVA TECHNOLOGIES",
   },
   description: siteConfig.description,
-  keywords: [
-    "AXTREVA TECHNOLOGIES",
-    "AXTREVA",
-    "SaaS Development",
-    "AI & Intelligent Agents",
-    "Business Automation",
-    "Custom Software Engineering",
-    "Dharmik Valiya",
-    "RAG Systems",
-    "Full-Stack Engineering",
-  ],
-  authors: [{ name: "Dharmik Valiya", url: siteConfig.founder.github }],
-  creator: "Dharmik Valiya",
-  publisher: "AXTREVA TECHNOLOGIES",
+  authors: [{ name: siteConfig.founder.name, url: siteConfig.founder.portfolio }],
+  creator: siteConfig.founder.name,
+  publisher: siteConfig.name,
   alternates: {
-    canonical: "/",
+    canonical: siteConfig.url,
   },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: "AXTREVA TECHNOLOGIES | Technology & Product Innovation",
+    title: "Website Development & AI Automation | AXTREVA",
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "AXTREVA TECHNOLOGIES | Technology & Product Innovation",
+    title: "Website Development & AI Automation | AXTREVA",
     description: siteConfig.description,
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: siteConfig.isPreview
+    ? { index: false, follow: false }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+  ...(gscVerification || bingVerification
+    ? {
+        verification: {
+          ...(gscVerification ? { google: gscVerification } : {}),
+          ...(bingVerification
+            ? { other: { "msvalidate.01": bingVerification } }
+            : {}),
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: siteConfig.name,
-    url: siteConfig.url,
-    description: siteConfig.description,
-    founder: {
-      "@type": "Person",
-      name: siteConfig.founder.name,
-      sameAs: [siteConfig.founder.github, siteConfig.founder.linkedin],
-    },
-  };
-
   return (
     <html
       lang="en"
@@ -92,15 +97,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to main content
         </a>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        <JsonLd
+          data={[
+            getOrganizationSchema(),
+            getWebSiteSchema(),
+            getFounderPersonSchema(),
+          ]}
         />
         <Navbar />
         <main id="main-content" className="flex-1">
           {children}
         </main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );

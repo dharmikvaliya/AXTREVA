@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ExternalLink, CheckCircle2, Layers3, AlertCircle } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ExternalLink, CheckCircle2, Layers3, AlertCircle, ShieldAlert } from "lucide-react";
 import { GithubIcon } from "@/components/ui/SocialIcons";
 import { projectsData } from "@/data/projects";
+import { serviceLandingPages } from "@/data/serviceLandingPages";
+import {
+  buildMetadata,
+  canonicalUrl,
+  FOUNDER_ID,
+  getBreadcrumbSchema,
+} from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { TechBadge } from "@/components/ui/TechBadge";
 import { ProjectMockup } from "@/components/visuals/ProjectMockup";
@@ -23,11 +31,11 @@ export async function generateMetadata({
     return { title: "Project Not Found" };
   }
 
-  return {
+  return buildMetadata({
     title: project.name,
     description: project.summary,
-    alternates: { canonical: `/projects/${project.slug}` },
-  };
+    path: `/projects/${project.slug}`,
+  });
 }
 
 export default async function ProjectDetailPage({
@@ -40,8 +48,37 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
+  const relatedServices = serviceLandingPages.filter((s) =>
+    (project.relatedServiceSlugs || ["custom-software-development", "saas-development"]).includes(
+      s.slug
+    )
+  );
+  const path = `/projects/${project.slug}`;
+  const projectSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": `${canonicalUrl(path)}#software`,
+    name: project.name,
+    applicationCategory: project.category,
+    operatingSystem: "Web",
+    description: project.summary,
+    url: canonicalUrl(path),
+    author: { "@id": FOUNDER_ID },
+    ...(project.liveUrl ? { installUrl: project.liveUrl } : {}),
+  };
+
   return (
     <>
+      <JsonLd
+        data={[
+          projectSchema,
+          getBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Projects", path: "/projects" },
+            { name: project.name, path },
+          ]),
+        ]}
+      />
       <section className="bg-white border-b border-[#E5EAF2] py-12 sm:py-16">
         <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
           <Link
@@ -191,6 +228,51 @@ export default async function ProjectDetailPage({
               ))}
             </div>
           </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="rounded-xl border border-[#E5EAF2] bg-white p-6 sm:p-7">
+              <h2 className="font-display text-lg font-bold text-[#0B1020] mb-3">
+                Development Approach &amp; Scope
+              </h2>
+              <p className="text-sm text-[#526176] leading-relaxed">
+                {project.developmentApproach ||
+                  "Built iteratively with modular separation between UI components, REST API handlers, and database models—documented publicly in the project repository."}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-[#E5EAF2] bg-white p-6 sm:p-7">
+              <div className="flex items-center gap-2 mb-3">
+                <ShieldAlert className="w-4 h-4 text-[#526176]" aria-hidden="true" />
+                <h2 className="font-display text-lg font-bold text-[#0B1020]">
+                  Project Context &amp; Limitations
+                </h2>
+              </div>
+              <p className="text-sm text-[#526176] leading-relaxed">
+                {project.limitations?.[0] ||
+                  "This is a founder engineering/portfolio project rather than a commercial client engagement. Public cloud demos hosted on free-tier services may experience initial cold-start latency."}
+              </p>
+            </div>
+          </div>
+
+          {relatedServices.length > 0 && (
+            <div className="rounded-xl border border-[#E5EAF2] bg-white p-6 sm:p-7">
+              <h2 className="font-display text-lg font-bold text-[#0B1020] mb-4">
+                Related AXTREVA Services
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {relatedServices.map((srv) => (
+                  <Link
+                    key={srv.slug}
+                    href={`/services/${srv.slug}`}
+                    className="rounded-lg border border-[#E5EAF2] bg-[#F5F8FC] px-4 py-3 flex items-center justify-between text-sm font-semibold text-[#0B1020] hover:border-[#3B82F6] transition-colors"
+                  >
+                    <span>{srv.title}</span>
+                    <ArrowUpRight className="w-4 h-4 text-[#3B82F6]" aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

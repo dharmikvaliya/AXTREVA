@@ -18,6 +18,9 @@ export function Footer() {
             <p className="text-sm text-slate-400 leading-relaxed max-w-md">
               {siteConfig.mission}
             </p>
+            <p className="text-xs text-slate-500">
+              Based in {siteConfig.region} · Serving clients in India and worldwide.
+            </p>
           </div>
 
           <div className="lg:col-span-2 space-y-3">
@@ -50,22 +53,39 @@ export function Footer() {
 
           <div className="lg:col-span-2 space-y-3">
             <h3 className="text-xs font-semibold tracking-[0.14em] uppercase text-slate-300">
-              Engineering
+              Solutions
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
-                <Link href="/projects" className="hover:text-white transition-colors">
-                  Projects
+                <Link
+                  href="/services/website-development"
+                  className="hover:text-white transition-colors"
+                >
+                  Website Development
                 </Link>
               </li>
               <li>
-                <Link href="/founder" className="hover:text-white transition-colors">
-                  Founder Profile
+                <Link
+                  href="/services/ecommerce-development"
+                  className="hover:text-white transition-colors"
+                >
+                  E-Commerce
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
-                  Start a Project
+                <Link
+                  href="/services/ai-automation"
+                  className="hover:text-white transition-colors"
+                >
+                  AI Automation
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/saas-development"
+                  className="hover:text-white transition-colors"
+                >
+                  SaaS Development
                 </Link>
               </li>
             </ul>
@@ -82,6 +102,17 @@ export function Footer() {
                   className="hover:text-white transition-colors"
                 >
                   {siteConfig.founder.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.founder.portfolio}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                >
+                  Founder Portfolio
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </li>
               <li>
@@ -103,6 +134,17 @@ export function Footer() {
                   className="inline-flex items-center gap-1 hover:text-white transition-colors"
                 >
                   LinkedIn
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                >
+                  Instagram (@axtreva.tech)
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </li>
