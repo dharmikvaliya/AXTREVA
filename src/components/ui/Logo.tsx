@@ -11,9 +11,12 @@ export function AxtrevaLogo({
   theme = "light",
   className = "",
 }: LogoProps) {
-  const markFill = theme === "light" ? "#3B82F6" : "#FFFFFF";
-  const subTextColor = theme === "light" ? "text-[#526176]" : "text-slate-400";
-  const mainTextColor = theme === "light" ? "text-[#0B1020]" : "text-white";
+  const isLight = theme === "light";
+  const leftFacet = isLight ? "#2563EB" : "#5B93FF";
+  const rightFacet = isLight ? "#1741B0" : "#2F67E8";
+  const squareDot = isLight ? "#0E9FB5" : "#36D6E8";
+  const subTextColor = isLight ? "text-[#526176]" : "text-slate-400";
+  const mainTextColor = isLight ? "text-[#0B1020]" : "text-white";
 
   return (
     <Link
@@ -25,14 +28,15 @@ export function AxtrevaLogo({
       <svg
         width="32"
         height="32"
-        viewBox="0 0 64 64"
+        viewBox="0 0 96 96"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
         className="shrink-0 transition-transform duration-200 ease-out group-hover:scale-[1.03]"
       >
-        <path d="M32 6 58 58H44L32 30 20 58H6z" fill={markFill} />
-        <rect x="26" y="42" width="12" height="6" rx="3" fill="#36D6E8" />
+        <path d="M48.200 4L2 92H28L48.200 53.300Z" fill={leftFacet} />
+        <path d="M48 4V53.700L52.300 62H78.300Z" fill={rightFacet} />
+        <rect x="70" y="68" width="24" height="24" fill={squareDot} />
       </svg>
 
       {variant === "full" && (

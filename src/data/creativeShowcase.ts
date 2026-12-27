@@ -24,11 +24,11 @@ export interface VideoShowcaseItem {
 export const creativeAssets: CreativeAssetItem[] = [
   {
     id: "asset-primary-mark",
-    title: "AXTREVA Geometric A Monogram",
+    title: "AXTREVA Faceted A Symbol",
     category: "Brand Identity",
     label: "AXTREVA Brand Asset",
     description:
-      "Primary precision geometric A emblem in Electric Blue (#3B82F6) and Cyan (#36D6E8) for web, favicon, and business documents.",
+      "Official faceted geometric A symbol in Electric Blue (#2563EB / #1741B0) and Teal Cyan (#0E9FB5) for web, favicon, and business documents.",
     imageSrc: "/brand/axtreva-mark.svg",
     aspect: "square",
   },
@@ -38,18 +38,18 @@ export const creativeAssets: CreativeAssetItem[] = [
     category: "Brand Identity",
     label: "AXTREVA Brand Asset",
     description:
-      "512×512 high-contrast Instagram & YouTube profile avatar engineered for legibility at small circular crop sizes.",
+      "High-contrast dark-mode avatar pairing the luminous A symbol (#5B93FF / #36D6E8) on Midnight Navy (#0B1020).",
     imageSrc: "/brand/axtreva-social-avatar-dark.svg",
     aspect: "square",
     darkBackdrop: true,
   },
   {
     id: "asset-horizontal-lockup",
-    title: "Horizontal Brand Lockup",
+    title: "axtreva.tech Horizontal Lockup",
     category: "Brand Identity",
     label: "AXTREVA Brand Asset",
     description:
-      "Full wordmark + monogram lockup used across pitch decks, proposals, and header navigation.",
+      "Official axtreva.tech horizontal vector lockup for light surfaces, pitch decks, and headers.",
     imageSrc: "/brand/axtreva-lockup-horizontal.svg",
     aspect: "landscape",
   },
